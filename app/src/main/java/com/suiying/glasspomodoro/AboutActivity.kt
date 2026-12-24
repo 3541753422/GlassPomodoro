@@ -6,17 +6,25 @@ import android.content.ClipboardManager
 import android.content.Context
 import android.content.Intent
 import android.net.Uri
+import android.os.Build
 import android.os.Bundle
+import android.provider.Settings
 import android.widget.ImageButton
 import android.widget.LinearLayout
+import android.widget.ProgressBar
 import android.widget.TextView
 import android.widget.Toast
 import androidx.appcompat.app.AlertDialog
+import androidx.core.content.FileProvider
+import java.io.File
 
 class AboutActivity : GlassActivity() {
 
     private lateinit var updateStatus: TextView
     private var checking = false
+    private var downloadDialog: AlertDialog? = null
+    private var downloadCancelled = false
+    private var pendingInstallFile: File? = null
 
     override fun onCreate(savedInstanceState: Bundle?) {
         super.onCreate(savedInstanceState)
@@ -38,8 +46,17 @@ class AboutActivity : GlassActivity() {
         checkForUpdates(manual = false)
     }
 
+    override fun onResume() {
+        super.onResume()
+        val file = pendingInstallFile
+        if (file != null && canInstallPackages()) {
+            pendingInstallFile = null
+            launchInstaller(file)
+        }
+    }
+
     private fun checkForUpdates(manual: Boolean) {
-        if (checking) return
+        if (checking || downloadDialog != null) return
         checking = true
         updateStatus.text = "正在自动检查更新（测速五个平台）…"
 
@@ -89,19 +106,106 @@ class AboutActivity : GlassActivity() {
         AlertDialog.Builder(this)
             .setTitle("发现新版本 ${best.version}")
             .setMessage(message)
-            .setPositiveButton("前往下载") { _, _ -> openUpdateTarget(results) }
-            .setNeutralButton("打开发布页") { _, _ -> openUrl(best.releasePageUrl) }
+            .setPositiveButton("立即更新") { _, _ -> startUpdate(best, results) }
             .setNegativeButton("稍后", null)
             .show()
     }
 
-    /** 按延迟从低到高依次尝试，当前平台链接打不开时自动切换到下一个。 */
-    private fun openUpdateTarget(results: List<UpdateInfo>) {
-        val urls = results.flatMap { listOfNotNull(it.downloadUrl, it.releasePageUrl) }
-        for (url in urls) {
-            if (tryOpenUrl(url)) return
+    /** 应用内直接下载 APK，完成后调起系统安装器，无需跳转浏览器。 */
+    private fun startUpdate(best: UpdateInfo, results: List<UpdateInfo>) {
+        if (downloadDialog != null) return
+        downloadCancelled = false
+
+        val view = layoutInflater.inflate(R.layout.dialog_download, null)
+        val infoView = view.findViewById<TextView>(R.id.downloadInfo)
+        val progressBar = view.findViewById<ProgressBar>(R.id.downloadProgress)
+        val percentView = view.findViewById<TextView>(R.id.downloadPercent)
+        infoView.text = "版本 ${best.version} · 正在选择最快平台…"
+
+        val dialog = AlertDialog.Builder(this)
+            .setView(view)
+            .setCancelable(false)
+            .setNegativeButton("取消") { d, _ ->
+                downloadCancelled = true
+                downloadDialog = null
+                d.dismiss()
+            }
+            .create()
+        dialog.show()
+        downloadDialog = dialog
+
+        UpdateChecker.downloadUpdate(
+            context = this,
+            results = results,
+            tag = best.tag,
+            isCancelled = { downloadCancelled },
+            onProgress = { source, percent ->
+                progressBar.progress = percent
+                percentView.text = "$percent%"
+                infoView.text = "版本 ${best.version} · 下载源 $source"
+            },
+            onComplete = { file ->
+                if (downloadCancelled) return@downloadUpdate
+                if (isFinishing || isDestroyed) return@downloadUpdate
+                downloadDialog?.dismiss()
+                downloadDialog = null
+
+                if (file != null) {
+                    updateStatus.text = "已下载 ${file.name}，等待安装"
+                    installWithPermission(file)
+                } else {
+                    updateStatus.text = "更新下载失败，点击检查更新重试"
+                    AlertDialog.Builder(this)
+                        .setTitle("下载失败")
+                        .setMessage("所有平台的下载地址都不可用，请检查网络后重试。")
+                        .setPositiveButton("重试") { _, _ -> startUpdate(best, results) }
+                        .setNegativeButton("取消", null)
+                        .show()
+                }
+            }
+        )
+    }
+
+    private fun canInstallPackages(): Boolean =
+        Build.VERSION.SDK_INT < Build.VERSION_CODES.O || packageManager.canRequestPackageInstalls()
+
+    private fun installWithPermission(file: File) {
+        if (!canInstallPackages()) {
+            pendingInstallFile = file
+            AlertDialog.Builder(this)
+                .setTitle("需要安装权限")
+                .setMessage("安装更新需要允许「安装未知应用」。点击「去设置」开启后返回本页会自动继续安装。")
+                .setPositiveButton("去设置") { _, _ ->
+                    try {
+                        startActivity(
+                            Intent(
+                                Settings.ACTION_MANAGE_UNKNOWN_APP_SOURCES,
+                                Uri.parse("package:$packageName")
+                            )
+                        )
+                    } catch (_: ActivityNotFoundException) {
+                        Toast.makeText(this, "无法打开安装权限设置", Toast.LENGTH_SHORT).show()
+                    }
+                }
+                .setNegativeButton("取消") { _, _ -> pendingInstallFile = null }
+                .show()
+            return
         }
-        Toast.makeText(this, "未找到可用的浏览器", Toast.LENGTH_SHORT).show()
+        launchInstaller(file)
+    }
+
+    private fun launchInstaller(file: File) {
+        try {
+            val uri = FileProvider.getUriForFile(this, "$packageName.fileprovider", file)
+            val intent = Intent(Intent.ACTION_VIEW).apply {
+                setDataAndType(uri, "application/vnd.android.package-archive")
+                clipData = ClipData.newRawUri("apk", uri)
+                addFlags(Intent.FLAG_GRANT_READ_URI_PERMISSION)
+            }
+            startActivity(intent)
+        } catch (e: Exception) {
+            Toast.makeText(this, "无法启动安装：${e.message}", Toast.LENGTH_LONG).show()
+        }
     }
 
     private fun tryOpenUrl(url: String): Boolean =

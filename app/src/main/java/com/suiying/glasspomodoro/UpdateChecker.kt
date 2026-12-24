@@ -1,10 +1,12 @@
 package com.suiying.glasspomodoro
 
+import android.content.Context
 import android.os.Handler
 import android.os.Looper
 import android.os.SystemClock
 import org.json.JSONArray
 import org.json.JSONObject
+import java.io.File
 import java.net.HttpURLConnection
 import java.net.URL
 import java.net.URLDecoder
@@ -259,5 +261,89 @@ object UpdateChecker {
             downloadUrl = download
                 ?: "https://gitea.com/suiying1120/GlassPomodoro/releases/download/$tag/GlassPomodoro-$tag.apk"
         )
+    }
+
+    // ---- 应用内下载 APK ----
+
+    /**
+     * 按延迟顺序依次尝试各平台下载地址，失败自动切换到下一个平台，
+     * 下载到应用私有目录 updates/ 下，完成后回调到主线程。
+     */
+    fun downloadUpdate(
+        context: Context,
+        results: List<UpdateInfo>,
+        tag: String,
+        isCancelled: () -> Boolean,
+        onProgress: (source: String, percent: Int) -> Unit,
+        onComplete: (File?) -> Unit
+    ) {
+        val appContext = context.applicationContext
+        Thread {
+            val dir = File(appContext.filesDir, "updates").apply { mkdirs() }
+            val target = File(dir, "GlassPomodoro-$tag.apk")
+            val candidates = results.flatMap { info ->
+                listOfNotNull(info.downloadUrl?.let { it to info.source })
+            }
+            var result: File? = null
+            for ((url, source) in candidates) {
+                if (isCancelled()) break
+                result = tryDownload(url, source, dir, target, isCancelled, onProgress)
+                if (result != null) break
+            }
+            Handler(Looper.getMainLooper()).post { onComplete(result) }
+        }.start()
+    }
+
+    private fun tryDownload(
+        url: String,
+        source: String,
+        dir: File,
+        target: File,
+        isCancelled: () -> Boolean,
+        onProgress: (String, Int) -> Unit
+    ): File? {
+        var conn: HttpURLConnection? = null
+        val tmp = File(dir, target.name + ".tmp")
+        try {
+            conn = (URL(url).openConnection() as HttpURLConnection).apply {
+                connectTimeout = 8000
+                readTimeout = 15000
+                instanceFollowRedirects = true
+                setRequestProperty("User-Agent", USER_AGENT)
+                setRequestProperty("Accept", "*/*")
+            }
+            if (conn.responseCode != 200) return null
+            val total = conn.contentLengthLong
+            var written = 0L
+            var lastPercent = -1
+            conn.inputStream.use { input ->
+                tmp.outputStream().use { output ->
+                    val buffer = ByteArray(16 * 1024)
+                    while (true) {
+                        if (isCancelled()) return null
+                        val n = input.read(buffer)
+                        if (n < 0) break
+                        output.write(buffer, 0, n)
+                        written += n
+                        if (total > 0) {
+                            val percent = ((written * 100) / total).toInt().coerceIn(0, 100)
+                            if (percent != lastPercent) {
+                                lastPercent = percent
+                                Handler(Looper.getMainLooper()).post { onProgress(source, percent) }
+                            }
+                        }
+                    }
+                }
+            }
+            if (total > 0 && written != total) return null
+            if (target.exists()) target.delete()
+            if (!tmp.renameTo(target)) return null
+            return target
+        } catch (_: Exception) {
+            return null
+        } finally {
+            conn?.disconnect()
+            tmp.delete()
+        }
     }
 }
