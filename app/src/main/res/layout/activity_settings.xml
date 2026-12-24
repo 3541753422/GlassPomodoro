@@ -279,7 +279,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="1dp"
-                                android:text="阶段结束时轻震一下" />
+                                android:text="到时间时连续震动提醒" />
                         </LinearLayout>
 
                         <com.google.android.material.materialswitch.MaterialSwitch

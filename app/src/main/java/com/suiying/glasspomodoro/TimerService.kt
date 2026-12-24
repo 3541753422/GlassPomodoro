@@ -343,28 +343,31 @@ class TimerService : Service() {
                 // 设备无可用提示音时忽略
             }
         }
-        if (prefs.vibrate) {
-            try {
-                val vibrator = if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
-                    (getSystemService(VibratorManager::class.java))?.defaultVibrator
-                } else {
-                    @Suppress("DEPRECATION")
-                    getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
-                }
-                if (vibrator != null) {
-                    if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
-                        vibrator.vibrate(
-                            VibrationEffect.createOneShot(400L, VibrationEffect.DEFAULT_AMPLITUDE)
-                        )
-                    } else {
-                        @Suppress("DEPRECATION")
-                        vibrator.vibrate(400L)
-                    }
-                }
-            } catch (_: Exception) {
-                // 无震动马达或权限受限时忽略
+        if (prefs.vibrate) vibrateReminder()
+    }
+
+    /** 到时间提醒：连续三次震动，兼容新旧系统接口。 */
+    private fun vibrateReminder() {
+        try {
+            val vibrator = getVibrator() ?: return
+            val pattern = longArrayOf(0L, 500L, 200L, 500L, 200L, 500L)
+            if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.O) {
+                vibrator.vibrate(VibrationEffect.createWaveform(pattern, -1))
+            } else {
+                @Suppress("DEPRECATION")
+                vibrator.vibrate(pattern, -1)
             }
+        } catch (_: Exception) {
+            // 无震动马达或系统限制时忽略
         }
+    }
+
+    private fun getVibrator(): Vibrator? {
+        if (Build.VERSION.SDK_INT >= Build.VERSION_CODES.S) {
+            getSystemService(VibratorManager::class.java)?.defaultVibrator?.let { return it }
+        }
+        @Suppress("DEPRECATION")
+        return getSystemService(Context.VIBRATOR_SERVICE) as? Vibrator
     }
 
     // ---- 精确闹钟兜底（避免深度休眠时 Handler 被延迟） ----
