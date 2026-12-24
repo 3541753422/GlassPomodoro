@@ -255,7 +255,7 @@
                                 android:layout_width="wrap_content"
                                 android:layout_height="wrap_content"
                                 android:layout_marginTop="2dp"
-                                android:text="前往发布页下载最新版本"
+                                android:text="正在自动检查更新…"
                                 android:textColor="@color/text_hint"
                                 android:textSize="11sp" />
                         </LinearLayout>

@@ -6,15 +6,15 @@
 
 - 应用名称：玻璃番茄钟
 - 包名：`com.suiying.glasspomodoro`
-- 当前版本：`1.0.0`
+- 当前版本：`1.0.1`
 - 支持系统：Android 7.0（API 24）及以上，目标 Android 15（API 35）
 - 开发者：**碎影** · 邮箱：<suiying112@outlook.com>
 
 ## 下载与更新
 
-五个平台的仓库均为独立主仓库，各自包含完整代码、README、Release 与 APK，可任选其一查看或下载。应用内「关于 → 检查更新」指向 Gitee 发布页：
+五个平台的仓库均为独立主仓库，各自包含完整代码、README、Release 与 APK，可任选其一查看或下载。
 
-**更新链接：<https://gitee.com/fragmentary-shadow/GlassPomodoro/releases/latest>**
+应用内的「检查更新」已改为**自动检查**：打开关于页或点击「检查更新」时，会并发查询五个平台的公开更新接口并测速，自动选择延迟最低的可用平台比对版本；若该平台被拦截或不可达，会按延迟顺序自动切换到下一个平台。发现新版本时可一键前往对应平台的下载地址。
 
 | 平台 | 仓库地址 | 发布页 |
 | --- | --- | --- |
@@ -35,7 +35,8 @@
 - **完成提醒**：提示音与震动可分别开关（Android 13+ 首次开始计时会请求通知权限）
 - **保持屏幕常亮**：计时进行时可选屏幕不自动熄灭
 - **今日统计**：记录今日完成的番茄次数、专注分钟数、本轮进度与累计数据
-- **关于页面**：应用介绍、开发者信息（碎影 / suiying112@outlook.com）、更新链接与各平台仓库入口
+- **关于页面**：应用介绍、开发者信息（碎影 / suiying112@outlook.com）、各平台仓库入口
+- **自动检查更新**：打开关于页自动检查，并发测速 GitHub / Gitee / GitLab / Gitea / GitCode，按延迟自动选择并支持失败自动切换，一键前往下载
 
 ## 应用截图
 
@@ -60,6 +61,7 @@ GlassPomodoro/
 │       │   ├── MainActivity.kt       # 主界面
 │       │   ├── SettingsActivity.kt   # 设置页
 │       │   ├── AboutActivity.kt      # 关于页
+│       │   ├── UpdateChecker.kt      # 多平台并发测速与自动检查更新
 │       │   └── Format.kt             # 时间格式化
 │       └── res/                      # 布局、矢量图标、玻璃样式资源
 ├── build.gradle.kts
@@ -86,12 +88,12 @@ echo "sdk.dir=/path/to/android/sdk" > local.properties
 ./gradlew assembleRelease
 ```
 
-发布版签名读取项目根目录下的 `release-signing.properties`（该文件与 `.jks` 密钥库均不提交到仓库）：
+发布版签名读取项目根目录下的 `release-signing.properties`（该文件、`keystore/` 目录及 `*.jks` / `*.keystore` / `*.p12` 均不提交到仓库）：
 
 ```properties
-storeFile=/path/to/glasspomodoro-release.jks
+storeFile=/path/to/snaptool-release.p12
 storePassword=******
-keyAlias=glasspomodoro
+keyAlias=snaptool
 keyPassword=******
 ```
 
@@ -103,6 +105,11 @@ keyPassword=******
 - 发布版：`app/build/outputs/apk/release/app-release.apk`
 
 ## 版本记录
+
+### v1.0.1
+
+- 检查更新改为自动检查：并发测速 GitHub / Gitee / GitLab / Gitea / GitCode，自动选择延迟最低的可用平台，被拦截或不可达时按延迟顺序自动切换
+- 新增网络权限与多平台更新接口解析，发现新版本可一键前往下载或发布页
 
 ### v1.0.0
 
