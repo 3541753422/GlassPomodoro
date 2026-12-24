@@ -1,0 +1,7 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">玻璃番茄钟</string>
+    <string name="developer_name">碎影</string>
+    <string name="developer_email">suiying112@outlook.com</string>
+    <string name="app_intro">一款采用透明玻璃蓝白风格的番茄钟。以极简的四步循环帮助你保持专注：专注一段时间，短暂休息，每完成若干轮后再进行一次长休息。支持自定义时长、自动开始下一阶段、提示音与震动，并在后台持续倒计时与提醒。</string>
+</resources>

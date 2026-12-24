@@ -1,0 +1,66 @@
+<?xml version="1.0" encoding="utf-8"?>
+<merge xmlns:android="http://schemas.android.com/apk/res/android">
+
+    <LinearLayout
+        android:layout_width="0dp"
+        android:layout_height="wrap_content"
+        android:layout_weight="1"
+        android:orientation="vertical">
+
+        <TextView
+            android:id="@+id/stepperTitle"
+            style="@style/RowTitle"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content" />
+
+        <TextView
+            android:id="@+id/stepperHint"
+            style="@style/RowHint"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginTop="1dp" />
+    </LinearLayout>
+
+    <ImageButton
+        android:id="@+id/stepperMinus"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_circle_glass_small_ripple"
+        android:contentDescription="减少"
+        android:padding="7dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_minus"
+        android:tint="@color/blue_primary" />
+
+    <TextView
+        android:id="@+id/stepperValue"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:fontFamily="sans-serif-medium"
+        android:gravity="center"
+        android:includeFontPadding="false"
+        android:minWidth="40dp"
+        android:textColor="@color/text_primary"
+        android:textSize="19sp"
+        android:textStyle="bold" />
+
+    <TextView
+        android:id="@+id/stepperUnit"
+        android:layout_width="wrap_content"
+        android:layout_height="wrap_content"
+        android:layout_marginStart="2dp"
+        android:layout_marginEnd="10dp"
+        android:textColor="@color/text_secondary"
+        android:textSize="12sp" />
+
+    <ImageButton
+        android:id="@+id/stepperPlus"
+        android:layout_width="36dp"
+        android:layout_height="36dp"
+        android:background="@drawable/bg_circle_glass_small_ripple"
+        android:contentDescription="增加"
+        android:padding="7dp"
+        android:scaleType="centerInside"
+        android:src="@drawable/ic_plus"
+        android:tint="@color/blue_primary" />
+</merge>

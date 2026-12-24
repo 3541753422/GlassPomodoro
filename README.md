@@ -1,0 +1,116 @@
+# 玻璃番茄钟 · GlassPomodoro
+
+一款采用**透明玻璃蓝白风格**的原生 Android 番茄钟（Kotlin + XML 视图）。
+
+轻柔的蓝白渐变背景与半透明玻璃卡片，搭配渐变环形进度与光晕圆点，让专注计时也成为一种视觉享受。
+
+- 应用名称：玻璃番茄钟
+- 包名：`com.suiying.glasspomodoro`
+- 当前版本：`1.0.0`
+- 支持系统：Android 7.0（API 24）及以上，目标 Android 15（API 35）
+- 开发者：**碎影** · 邮箱：<suiying112@outlook.com>
+
+## 下载与更新
+
+最新版本 APK 发布在 Gitee 发布页（应用内「关于 → 检查更新」也指向这里）：
+
+**更新链接：<https://gitee.com/fragmentary-shadow/GlassPomodoro/releases/latest>**
+
+| 平台 | 仓库地址 | 发布页 |
+| --- | --- | --- |
+| Gitee（主仓库） | <https://gitee.com/fragmentary-shadow/GlassPomodoro> | <https://gitee.com/fragmentary-shadow/GlassPomodoro/releases> |
+| GitHub | <https://github.com/3541753422/GlassPomodoro> | <https://github.com/3541753422/GlassPomodoro/releases> |
+| GitLab | <https://gitlab.com/3541753422/GlassPomodoro> | <https://gitlab.com/3541753422/GlassPomodoro/-/releases> |
+| Gitea | <https://gitea.com/suiying1120/GlassPomodoro> | <https://gitea.com/suiying1120/GlassPomodoro/releases> |
+| GitCode | <https://gitcode.com/suiying112/GlassPomodoro> | <https://gitcode.com/suiying112/GlassPomodoro/releases> |
+
+## 功能特性
+
+- **透明玻璃蓝白视觉**：蓝白渐变背景 + 柔和光斑，半透明玻璃卡片、玻璃胶囊分段控件与圆形按钮
+- **渐变环形计时器**：随进度点亮的渐变进度弧、光晕圆点与磨砂玻璃内盘，按「专注 / 短休息 / 长休息」切换色调
+- **三种阶段**：专注、短休息、长休息，支持开始、暂停、重置、跳过
+- **自定义时长**：专注 5–90 分钟、短休息 1–20 分钟、长休息 5–45 分钟，均可按步长调整
+- **循环节奏**：长休息间隔可调（2–8 次），可选择自动开始休息、自动开始下一轮专注
+- **后台可靠计时**：前台服务持续倒计时并在状态栏显示实时时间，支持通知栏暂停 / 停止；精确闹钟兜底，避免深度休眠延迟
+- **完成提醒**：提示音与震动可分别开关（Android 13+ 首次开始计时会请求通知权限）
+- **保持屏幕常亮**：计时进行时可选屏幕不自动熄灭
+- **今日统计**：记录今日完成的番茄次数、专注分钟数、本轮进度与累计数据
+- **关于页面**：应用介绍、开发者信息（碎影 / suiying112@outlook.com）、更新链接与各平台仓库入口
+
+## 应用截图
+
+> 仓库暂未附带截图，运行应用即可查看玻璃蓝白界面。
+
+## 项目结构
+
+```
+GlassPomodoro/
+├── app/
+│   ├── build.gradle.kts
+│   └── src/main/
+│       ├── AndroidManifest.xml
+│       ├── java/com/suiying/glasspomodoro/
+│       │   ├── PomodoroApp.kt        # Application：初始化状态与通知通道
+│       │   ├── Prefs.kt              # 设置、计时状态、统计与运行时状态
+│       │   ├── TimerService.kt       # 前台计时服务：倒计时、结算、通知、闹钟
+│       │   ├── TimerRingView.kt      # 自定义玻璃环形进度视图
+│       │   ├── GlassBackdropView.kt  # 渐变背景与光斑
+│       │   ├── GlassActivity.kt      # 透明系统栏与沉浸式基础 Activity
+│       │   ├── StepperRow.kt         # 设置页数值步进组件
+│       │   ├── MainActivity.kt       # 主界面
+│       │   ├── SettingsActivity.kt   # 设置页
+│       │   ├── AboutActivity.kt      # 关于页
+│       │   └── Format.kt             # 时间格式化
+│       └── res/                      # 布局、矢量图标、玻璃样式资源
+├── build.gradle.kts
+├── settings.gradle.kts
+└── gradle/                           # Gradle Wrapper
+```
+
+## 构建说明
+
+环境要求：
+
+- JDK 17
+- Android SDK：platform `android-35`、build-tools `35.0.0`
+- Gradle Wrapper 8.11.1（随仓库提供）
+
+```bash
+# 1. 配置 SDK 路径（local.properties 已被 .gitignore 忽略）
+echo "sdk.dir=/path/to/android/sdk" > local.properties
+
+# 2. 编译调试版
+./gradlew assembleDebug
+
+# 3. 编译发布版
+./gradlew assembleRelease
+```
+
+发布版签名读取项目根目录下的 `release-signing.properties`（该文件与 `.jks` 密钥库均不提交到仓库）：
+
+```properties
+storeFile=/path/to/glasspomodoro-release.jks
+storePassword=******
+keyAlias=glasspomodoro
+keyPassword=******
+```
+
+若不存在该文件，发布构建将回退使用 debug 签名。首次构建需联网下载依赖，仓库配置已包含阿里云镜像与 Google / Maven Central。
+
+输出路径：
+
+- 调试版：`app/build/outputs/apk/debug/app-debug.apk`
+- 发布版：`app/build/outputs/apk/release/app-release.apk`
+
+## 版本记录
+
+### v1.0.0
+
+- 首个版本：透明玻璃蓝白风格界面、番茄钟三阶段计时、自定义时长与循环节奏、后台倒计时通知、完成提示音与震动、今日统计、关于页面
+
+## 开发者
+
+**碎影**
+
+- 邮箱：<suiying112@outlook.com>
+- 欢迎通过 Issue 或邮件反馈问题与建议
