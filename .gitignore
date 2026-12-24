@@ -9,5 +9,7 @@
 .externalNativeBuild
 .cxx
 release-signing.properties
+keystore/
 *.jks
 *.keystore
+*.p12

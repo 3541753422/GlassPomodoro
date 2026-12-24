@@ -12,13 +12,13 @@
 
 ## 下载与更新
 
-最新版本 APK 发布在 Gitee 发布页（应用内「关于 → 检查更新」也指向这里）：
+五个平台的仓库均为独立主仓库，各自包含完整代码、README、Release 与 APK，可任选其一查看或下载。应用内「关于 → 检查更新」指向 Gitee 发布页：
 
 **更新链接：<https://gitee.com/fragmentary-shadow/GlassPomodoro/releases/latest>**
 
 | 平台 | 仓库地址 | 发布页 |
 | --- | --- | --- |
-| Gitee（主仓库） | <https://gitee.com/fragmentary-shadow/GlassPomodoro> | <https://gitee.com/fragmentary-shadow/GlassPomodoro/releases> |
+| Gitee | <https://gitee.com/fragmentary-shadow/GlassPomodoro> | <https://gitee.com/fragmentary-shadow/GlassPomodoro/releases> |
 | GitHub | <https://github.com/3541753422/GlassPomodoro> | <https://github.com/3541753422/GlassPomodoro/releases> |
 | GitLab | <https://gitlab.com/3541753422/GlassPomodoro> | <https://gitlab.com/3541753422/GlassPomodoro/-/releases> |
 | Gitea | <https://gitea.com/suiying1120/GlassPomodoro> | <https://gitea.com/suiying1120/GlassPomodoro/releases> |
