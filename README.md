@@ -127,6 +127,12 @@ keyPassword=******
 
 - 首个版本：透明玻璃蓝白风格界面、番茄钟三阶段计时、自定义时长与循环节奏、后台倒计时通知、完成提示音与震动、今日统计、关于页面
 
+## 隐私政策
+
+<https://3541753422.github.io/GlassPomodoro/privacy.html>
+
+仓库内同步提供：[docs/privacy.html](docs/privacy.html)。本应用不收集任何个人数据，设置与统计仅保存在设备本地。
+
 ## 开发者
 
 **碎影**

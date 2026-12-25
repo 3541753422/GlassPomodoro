@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>玻璃番茄钟 · 隐私政策</title>
+<style>
+  :root { --blue:#2E7CF6; --deep:#17365D; --sub:#4F72A0; --hint:#829FBE; }
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 0;
+    font-family: "Noto Sans SC", "Noto Sans CJK SC", "PingFang SC", "Microsoft YaHei", sans-serif;
+    color: var(--deep);
+    background: linear-gradient(180deg, #F8FCFF 0%, #E6F3FF 55%, #D3E9FF 100%);
+    min-height: 100vh;
+  }
+  .wrap { max-width: 780px; margin: 0 auto; padding: 28px 20px 48px; }
+  .card {
+    background: linear-gradient(135deg, rgba(255,255,255,.78), rgba(255,255,255,.42));
+    border: 1px solid rgba(255,255,255,.85);
+    border-radius: 22px;
+    padding: 26px 24px;
+    box-shadow: 0 12px 32px rgba(46, 124, 246, .10);
+  }
+  h1 { font-size: 26px; margin: 0 0 6px; letter-spacing: .02em; }
+  .meta { color: var(--sub); font-size: 13px; margin-bottom: 18px; }
+  h2 { font-size: 17px; margin: 24px 0 8px; color: var(--deep); }
+  p, li { font-size: 14px; line-height: 1.75; color: var(--sub); }
+  ul { margin: 6px 0 0; padding-left: 20px; }
+  li { margin-bottom: 4px; }
+  a { color: var(--blue); }
+  .pill { display: inline-block; padding: 4px 12px; border-radius: 999px; background: rgba(255,255,255,.7);
+    border: 1px solid rgba(255,255,255,.9); color: var(--blue); font-size: 12px; font-weight: 700; margin-bottom: 14px; }
+  .foot { text-align: center; color: var(--hint); font-size: 12px; margin-top: 20px; }
+  code { background: rgba(255,255,255,.7); padding: 1px 6px; border-radius: 6px; color: var(--deep); }
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div class="card">
+    <div class="pill">玻璃番茄钟 · GlassPomodoro</div>
+    <h1>隐私政策</h1>
+    <div class="meta">生效日期：2026 年 12 月 25 日 · 开发者：碎影 · 联系邮箱：<a href="mailto:suiying112@outlook.com">suiying112@outlook.com</a></div>
+
+    <p>本隐私政策适用于 Android 应用「玻璃番茄钟」（包名 <code>com.suiying.glasspomodoro</code>，以下简称“本应用”）。我们重视你的隐私，本应用的设计原则是：不收集、不上传你的任何个人数据。</p>
+
+    <h2>一、我们收集哪些信息</h2>
+    <p>本应用不收集、不保存、不上传任何个人身份信息，也不包含账号系统、广告 SDK 或统计分析 SDK。你无需注册或登录即可使用全部功能。</p>
+
+    <h2>二、本地存储的数据</h2>
+    <p>以下数据仅保存在你的设备本地（应用私有存储），不会发送到任何服务器：</p>
+    <ul>
+      <li>计时设置：专注 / 短休息 / 长休息时长、长休息间隔、自动开始开关、提示音、震动、屏幕常亮等选项；</li>
+      <li>专注统计：今日与累计完成的番茄次数、专注分钟数、本轮循环进度；</li>
+      <li>当前计时状态：当前阶段、剩余时间与结束时间，用于在重新打开应用时恢复计时。</li>
+    </ul>
+    <p>你可以在系统设置中清除应用数据，或卸载应用以删除上述全部本地数据。</p>
+
+    <h2>三、权限及用途</h2>
+    <ul>
+      <li><strong>通知（POST_NOTIFICATIONS）</strong>：显示倒计时状态通知与阶段完成提醒；Android 13 及以上首次开始计时时会请求授权，拒绝后仍可使用计时功能。</li>
+      <li><strong>前台服务 / 特殊用途前台服务（FOREGROUND_SERVICE、FOREGROUND_SERVICE_SPECIAL_USE）</strong>：在后台持续运行番茄钟倒计时并在状态栏显示实时剩余时间。</li>
+      <li><strong>震动（VIBRATE）</strong>：专注或休息到时进行连续震动提醒（可在设置中关闭）。</li>
+      <li><strong>精确闹钟（SCHEDULE_EXACT_ALARM、USE_EXACT_ALARM）</strong>：确保倒计时结束时尽量准时提醒。</li>
+      <li><strong>网络（INTERNET）</strong>：检查应用更新及下载新版本 APK。</li>
+      <li><strong>安装未知应用（REQUEST_INSTALL_PACKAGES）</strong>：应用内下载更新完成后调起系统安装器；实际安装仍需你在系统界面中确认授权。</li>
+    </ul>
+
+    <h2>四、网络请求与第三方平台</h2>
+    <p>当你打开“关于”页面或点击“检查更新”时，本应用会并发请求以下平台的公开仓库接口，仅用于获取最新版本号、更新说明与安装包下载地址，并选择响应最快的可用平台：</p>
+    <ul>
+      <li>GitHub（api.github.com / github.com）</li>
+      <li>Gitee（gitee.com）</li>
+      <li>GitLab（gitlab.com）</li>
+      <li>Gitea（gitea.com）</li>
+      <li>GitCode（api.gitcode.com / gitcode.com）</li>
+    </ul>
+    <p>这些请求不包含任何账号、设备标识或其他个人信息。下载新版本 APK 时，安装包由上述平台直接提供。上述平台可能按照其各自的隐私政策记录常规访问日志（如 IP 地址、访问时间、浏览器标识），本应用无法控制该等记录。</p>
+
+    <h2>五、第三方共享、广告与分析</h2>
+    <p>本应用不包含广告，不接入任何第三方统计或数据分析服务，不会出售、出租或向任何第三方共享你的个人信息。</p>
+
+    <h2>六、邮件联系</h2>
+    <p>关于页面提供开发者邮箱 <a href="mailto:suiying112@outlook.com">suiying112@outlook.com</a>。点击后由系统邮件客户端发送邮件，邮件内容由你自行决定；我们仅将你主动发送的邮件信息用于回复与问题排查。</p>
+
+    <h2>七、儿童隐私</h2>
+    <p>本应用内容分级为“所有人（Everyone）”，不专门面向儿童设计，也不会有意收集儿童的个人信息。</p>
+
+    <h2>八、数据安全</h2>
+    <p>由于本应用不收集、不上传任何个人数据，所有计时设置与统计数据均保存在设备本地。卸载应用或清除应用数据后，相关本地数据将被删除。</p>
+
+    <h2>九、隐私政策更新</h2>
+    <p>如本政策发生变更，我们会在本页面发布更新后的版本，并在应用新版本的更新说明中进行提示。变更生效后继续使用本应用即表示你接受更新后的隐私政策。</p>
+
+    <h2>十、联系我们</h2>
+    <p>如对本隐私政策有任何疑问、意见或建议，请通过邮箱联系开发者：<a href="mailto:suiying112@outlook.com">suiying112@outlook.com</a>（开发者：碎影）。</p>
+  </div>
+  <div class="foot">玻璃番茄钟 · 透明玻璃蓝白风格的原生 Android 番茄钟</div>
+</div>
+</body>
+</html>
